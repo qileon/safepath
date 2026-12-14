@@ -1,0 +1,14 @@
+streamlit>=1.50
+streamlit-folium>=0.25
+folium>=0.19
+osmnx>=2.0
+networkx>=3.3
+numpy>=2.0
+scipy>=1.14
+shapely>=2.0
+pandas>=2.2
+geopandas>=1.0
+pillow>=10
+torch>=2.4
+transformers>=4.45
+tzdata

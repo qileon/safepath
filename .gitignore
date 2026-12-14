@@ -1,0 +1,21 @@
+# Ignore everything, then allow only the SafePath files. Anything else in this folder stays local.
+*
+!.gitignore
+!README.md
+!requirements.txt
+!app.py
+!assistant.py
+!engine.py
+!gazetteer.py
+!prep.py
+!project.py
+!surroundings.py
+!timeofday.py
+!ui.py
+!vision.py
+!.streamlit/
+!.streamlit/config.toml
+!data/
+!data/graph.pkl
+!data/places.json
+!data/surroundings.pkl
