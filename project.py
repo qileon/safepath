@@ -191,7 +191,7 @@ def _evidence(sg):
         _card("What it still cannot see", "alert",
               ui.check("Actual crimes. A lit, busy road can still be unsafe: in July 2024 a 21-year-old was robbed on "
                        "Dr. Burhan Nalbantoğlu Street, a main road.", True)
-              + ui.check("Exact opening hours: OpenStreetMap has them for 18 of 302 venues. The rest use typical "
+              + ui.check(f"Exact opening hours: we have them for 18 of {len(sg.venues)} venues. The rest use typical "
                          "hours for their type, taken from those 18 where possible.", True)
               + ui.check("Next step: incident data from the police or university security.", True))
     night = sg.route(*ORTAKOY, *GONYELI, 0.5, hour=23)["safest"]

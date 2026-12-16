@@ -1,6 +1,6 @@
 """Time of day: which venues are open, and is it dark?
 
-Opening hours come from OpenStreetMap where a venue has them (18 of 302 in northern Nicosia).
+Opening hours come from OpenStreetMap where a venue has them (18 venues in northern Nicosia).
 For the rest we use the typical hours of that type of venue: where OSM has several venues of the
 same type with hours, the typical hours below follow them; the others are assumptions and are
 marked as such in the app. Sunrise and sunset are calculated, no data needed.

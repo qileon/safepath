@@ -89,3 +89,6 @@ Sites such as Safrom show city-level safety scores. They do not plan street-leve
 
 Street, lighting, building and venue data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors,
 available under the Open Database License (ODbL). The files in `data/` are derived from it.
+
+Additional shops, cafes and restaurants come from [Overture Maps](https://overturemaps.org) places data
+(CDLA Permissive 2.0), see `overture.py`.

@@ -20,6 +20,7 @@ from scipy.spatial import cKDTree
 from shapely import STRtree
 from shapely.geometry import Point, Polygon
 
+import overture
 import surroundings
 import timeofday
 
@@ -75,6 +76,17 @@ class SafetyGraph:
                 self.venues.append((r.geometry.y, r.geometry.x, kind, name if isinstance(name, str) else ""))
                 oh = r.get("opening_hours")
                 self.venue_hours.append(oh if isinstance(oh, str) else None)
+        self.n_osm_venues = len(self.venues)
+        # venues OpenStreetMap does not have, from Overture Maps (see overture.py)
+        osm = np.array(pts) if pts else np.empty((0, 2))
+        osm_tree = cKDTree(osm) if len(osm) else None
+        for v in overture.load():
+            xy = self._xy(v["lon"], v["lat"])
+            if osm_tree is not None and any(self.venues[j][2] == v["kind"] for j in osm_tree.query_ball_point(xy, 40)):
+                continue  # already in OpenStreetMap
+            pts.append(xy)
+            self.venues.append((v["lat"], v["lon"], v["kind"], v["name"]))
+            self.venue_hours.append(None)
         self.poi_tree = cKDTree(np.array(pts)) if pts else None
         lamps = d["lamps"]
         lp = [self._xy(g.x, g.y) for g in lamps.geometry] if len(lamps) else []
