@@ -10,6 +10,7 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 import assistant
+import pricing
 import timeofday
 import ui
 from project import page_project
@@ -19,7 +20,7 @@ from vision import rate_lighting
 st.set_page_config(page_title="SafePath · Nicosia", layout="wide", initial_sidebar_state="collapsed")
 ui.inject_css()
 
-PAGES = ["Home", "Route Planner", "Reports", "AI Analysis", "Safety Data", "Project"]
+PAGES = ["Home", "Route Planner", "Reports", "AI Analysis", "Safety Data", "Project", "Pricing"]
 PLACEHOLDER, PIN = "Choose a place or click the map", "Pin on map"
 PLACES = {
     "Near East University": (35.22794, 33.32357),
@@ -260,6 +261,8 @@ def map_label(m, coords, frac, title, detail, color):
         icon_size=(0, 0))).add_to(m)
 
 
+pricing.read_link(in_area, PIN, WALK_TIMES)
+
 # ------------------------------------------------------------------ header
 hl, hr = st.columns([2.5, 3.5], vertical_alignment="center")
 with hl:
@@ -449,6 +452,7 @@ def page_planner():
                 + ui.bar("users", "User reports", r["reports"])
                 + ui.confidence(r["pct_measured"]),
                 unsafe_allow_html=True)
+        pricing.share_card()
         with st.container(border=True):
             st.markdown(ui.card_title("Did this route feel safe?", "users"), unsafe_allow_html=True)
             st.markdown('<div class="sub">Walked it? Your answer is saved anonymously and used to check whether '
@@ -703,4 +707,5 @@ for name in PAGES:
 
 with body:
     {"Home": page_home, "Route Planner": page_planner, "Reports": page_reports,
-     "AI Analysis": page_ai, "Safety Data": page_data, "Project": lambda: page_project(sg)}[page]()
+     "AI Analysis": page_ai, "Safety Data": page_data, "Project": lambda: page_project(sg),
+     "Pricing": pricing.page}[page]()

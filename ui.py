@@ -144,6 +144,16 @@ iframe[title="streamlit_folium.st_folium"]{display:block; border-radius:var(--ra
   display:grid; place-items:center; flex:none;}
 .feat b{display:block; margin-bottom:.15rem;}
 
+/* pricing */
+.plan{display:flex; flex-direction:column; gap:.55rem;}
+.plan .lbl{margin-top:0;}
+.plan.on .lbl{color:var(--accent);}
+.plan .price{display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap; margin-bottom:.35rem;}
+.plan .price b{font-size:1.9rem; line-height:1.2; font-weight:800; letter-spacing:-.02em; color:var(--text);}
+.plan.on .price b{color:var(--accent);}
+.plan .price span{color:var(--muted); font-size:.85rem;}
+.stLinkButton a{border-radius:var(--control); font-weight:600;}
+
 /* stat tiles */
 .stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap);}
 .stats .stat{display:flex; flex-direction:column; gap:.3rem; line-height:1.35;}

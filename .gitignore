@@ -9,6 +9,8 @@
 !gazetteer.py
 !prep.py
 !project.py
+!payments.py
+!pricing.py
 !surroundings.py
 !timeofday.py
 !overture.py
