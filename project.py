@@ -127,9 +127,7 @@ def _value(sg):
              (f"{a['rating']} → {b['rating']}", "route rating, shortest vs safest"),
              ("< 0.1 s", "to plan both routes on a laptop"),
              ("0", "accounts or crime data needed")]
-    for col, (v, t) in zip(st.columns(4, gap="medium"), tiles):
-        with col, st.container(border=True):
-            st.markdown(f'<div class="stat"><b>{v}</b><span>{t}</span></div>', unsafe_allow_html=True)
+    ui.stat_grid(tiles)
     who = [("route", "People walking", "Choose a route in seconds, see why it is rated safer, report dark spots in "
                                        "two taps."),
            ("users", "Family and friends", "Know the route someone takes home. Live route sharing is next on the "
@@ -139,7 +137,7 @@ def _value(sg):
            ("bulb", "Municipality", "Dark-spot reports become a list of street lamps to fix, placed on a map.")]
     cols = st.columns(4, gap="medium")
     for col, (ic, title, text) in zip(cols, who):
-        with col, st.container(border=True):
+        with col, st.container(border=True, height="stretch"):
             st.markdown(f'<div class="feat"><div class="ic">{ui.icon(ic, 22)}</div><div><b>{title}</b>'
                         f'<div class="sub">{text}</div></div></div>', unsafe_allow_html=True)
     _card("Why it is worth using over a normal map app", "check",

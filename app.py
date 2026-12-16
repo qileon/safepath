@@ -266,14 +266,14 @@ with hl:
     st.markdown(f'<div class="brand">{ui.logo()}<b>SafePath</b>'
                 '<div class="tag">A Safer Walking Experience</div></div>', unsafe_allow_html=True)
 with hr:
-    st.segmented_control("Navigate", PAGES, key="page", label_visibility="collapsed")
+    st.segmented_control("Navigate", PAGES, key="page", label_visibility="collapsed", width="stretch")
 page = ss.page or ss.get("_last_page", "Home")
 ss._last_page = page
 
 
 # ------------------------------------------------------------------ pages
 def page_home():
-    L, R = st.columns([1.05, 1], gap="large")
+    L, R = st.columns([1.05, 1], gap="large", vertical_alignment="center")
     with L:
         st.markdown(
             f'<div class="hero"><span class="pill">{ui.icon("pin", 16)}Northern Nicosia</span>'
@@ -281,7 +281,7 @@ def page_home():
             '<p>SafePath finds the safest walking routes at night in northern Nicosia by combining street '
             'lighting, street type, nearby shops and services, and reports from other people.</p></div>',
             unsafe_allow_html=True)
-        c1, c2, _ = st.columns([1.1, 0.9, 1.2])
+        c1, c2 = st.columns([1.1, 0.9])
         c1.button("Plan a safe route  →", type="primary", on_click=go, args=("Route Planner",), width="stretch")
         c2.button("How it works", on_click=go, args=("Safety Data",), width="stretch")
     with R:
@@ -291,7 +291,7 @@ def page_home():
              ("users", "Report and improve", "Share dark or well-lit spots so the next route is better for everyone."),
              ("image", "AI lighting analysis", "Upload a night photo and a vision model (CLIP) rates the lighting.")]
     for col, (ic, t, d) in zip(cols, feats):
-        with col, st.container(border=True):
+        with col, st.container(border=True, height="stretch"):
             st.markdown(f'<div class="feat"><div class="ic">{ui.icon(ic, 22)}</div><div><b>{t}</b>'
                         f'<span class="sub">{d}</span></div></div>', unsafe_allow_html=True)
 
@@ -321,7 +321,7 @@ HERO_SVG = """
 
 
 def page_planner():
-    L, M, R = st.columns([1.05, 2.55, 1.2], gap="medium")
+    L, M, R = st.columns([1, 2, 1])
 
     with L:
         with st.container(border=True):
@@ -336,15 +336,16 @@ def page_planner():
             opts = [PLACEHOLDER] + list(PLACES) + [PIN]
             st.selectbox("From", opts, key="from_pick", on_change=pick, args=("from",))
             st.selectbox("To", opts, key="to_pick", on_change=pick, args=("to",))
-            st.selectbox("Walking at", WALK_TIMES, key="walk_time",
-                         format_func=lambda t: f"Now ({timeofday.fmt(timeofday.now_hour())})" if t == "Now" else t)
-            st.segmented_control("Next map click sets", ["From", "To"], key="click_target")
+            time_col, target_col = st.columns(2)
+            time_col.selectbox("Walking at", WALK_TIMES, key="walk_time",
+                               format_func=lambda t: f"Now ({timeofday.fmt(timeofday.now_hour())})" if t == "Now" else t)
+            target_col.segmented_control("Next map click sets", ["From", "To"], key="click_target", width="stretch")
             b1, b2 = st.columns(2)
             b1.button("Swap", on_click=swap, width="stretch")
             b2.button("Clear", on_click=clear_route, width="stretch")
             st.markdown('<div class="lbl">Try an example</div>', unsafe_allow_html=True)
             for i, (ea, eb) in enumerate(EXAMPLES):
-                st.button(f"{ea} → {eb}", key=f"ex{i}", on_click=example, args=(ea, eb), width="stretch")
+                st.button(f"**{ea}**  \n→ {eb}", key=f"ex{i}", on_click=example, args=(ea, eb), width="stretch")
 
         H = walk_hour()
         result = sg.route(*ss.start, *ss.end, WEIGHT[ss.weight], hour=H) if (ss.start and ss.end) else None
@@ -361,7 +362,7 @@ def page_planner():
                     return f"**{n}**  \n{r['minutes']} min · {r['meters']} m  ·  **{r['rating']}/100**"
 
                 st.radio("Route", ["safest", "shortest"], key="route_pick", format_func=fmt,
-                         label_visibility="collapsed")
+                         label_visibility="collapsed", width="stretch")
                 dm, dr = b["meters"] - a["meters"], b["rating"] - a["rating"]
                 if dm == 0 and dr == 0:
                     cmp = "Both routes are identical here."
@@ -517,7 +518,8 @@ def page_reports():
             st.markdown(ui.card_title("Report a spot", "moon"), unsafe_allow_html=True)
             st.markdown('<div class="sub">Help make walking in northern Nicosia safer for everyone.</div>',
                         unsafe_allow_html=True)
-            st.segmented_control("Type", list(REPORT_KIND), key="report_kind", label_visibility="collapsed")
+            st.segmented_control("Type", list(REPORT_KIND), key="report_kind", label_visibility="collapsed",
+                                 width="stretch")
             st.markdown('<div class="lbl">Location</div>', unsafe_allow_html=True)
             if ss.report_point:
                 st.markdown(f'<div class="check">{ui.icon("pin", 16)}<span>Pin dropped at '
@@ -577,10 +579,9 @@ def page_reports():
 
 
 def page_ai():
-    H = 620  # both cards share one fixed height so the two columns line up
     L, R = st.columns(2, gap="medium")
     with L:
-        with st.container(border=True, height=H):
+        with st.container(border=True, height="stretch"):
             st.markdown(ui.card_title("AI lighting analysis (CLIP)", "image"), unsafe_allow_html=True)
             st.markdown('<div class="sub">Upload a night photo of a street and a vision model (CLIP) will estimate '
                         'the lighting quality.</div>', unsafe_allow_html=True)
@@ -596,7 +597,7 @@ def page_ai():
                     + ui.check("The lighting score is the probability-weighted average, from 0 (dark) to 1 (bright)."),
                     unsafe_allow_html=True)
     with R:
-        with st.container(border=True, height=H):
+        with st.container(border=True, height="stretch"):
             st.markdown(ui.card_title("Analysis result", "bulb"), unsafe_allow_html=True)
             if not rating:
                 st.markdown('<div class="sub">Upload a photo to see the lighting rating, the model confidence and '
@@ -632,9 +633,7 @@ def page_data():
              (f"{100 * sg.lit_known.mean():.0f}%", "have a lighting tag in OpenStreetMap"),
              (f"{len(sg.venues)}", "venues counted (shops, cafes, services)"),
              (f"{len(sg.reports)}", "user reports")]
-    for col, (v, t) in zip(st.columns(4, gap="medium"), tiles):
-        with col, st.container(border=True):
-            st.markdown(f'<div class="stat"><b>{v}</b><span>{t}</span></div>', unsafe_allow_html=True)
+    ui.stat_grid(tiles)
     L, R = st.columns([1.3, 1], gap="medium")
     with L:
         with st.container(border=True):
@@ -694,5 +693,14 @@ def page_data():
             + ui.check("Coverage: northern Nicosia, north of the buffer zone."), unsafe_allow_html=True)
 
 
-{"Home": page_home, "Route Planner": page_planner, "Reports": page_reports,
- "AI Analysis": page_ai, "Safety Data": page_data, "Project": lambda: page_project(sg)}[page]()
+# Streamlit reuses children at the same layout position during a rerun. Give
+# each view a fixed position and clear inactive views before drawing any body.
+for name in PAGES:
+    if name == page:
+        body = st.container(key="view_" + name.lower().replace(" ", "_"))
+    else:
+        st.empty()
+
+with body:
+    {"Home": page_home, "Route Planner": page_planner, "Reports": page_reports,
+     "AI Analysis": page_ai, "Safety Data": page_data, "Project": lambda: page_project(sg)}[page]()
