@@ -1,4 +1,4 @@
-streamlit>=1.50
+streamlit==1.67.0
 streamlit-folium>=0.25
 folium>=0.19
 osmnx>=2.0
@@ -9,6 +9,10 @@ shapely>=2.0
 pandas>=2.2
 geopandas>=1.0
 pillow>=10
-torch>=2.4
+# On Linux (e.g. Streamlit Community Cloud) use the CPU-only build of torch; the default wheel pulls in several GB of CUDA
+torch @ https://download.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.12"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.13"
+torch>=2.4 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version < "3.11" or python_version >= "3.14"
 transformers>=4.45
 tzdata
