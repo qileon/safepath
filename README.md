@@ -1,5 +1,7 @@
 # SafePath - Nicosia
 
+**Live demo:** https://safepath-nicosia.streamlit.app
+
 **School project:** a walking-route web app that suggests a safer way home after dark in northern Nicosia.
 
 A walking-route prototype for anyone who walks home after dark. It finds the **best-rated** route, not just
